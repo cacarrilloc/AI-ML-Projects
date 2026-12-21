@@ -1,0 +1,12 @@
+{"id": "cal-01", "reply": "The overdraft fee is $25 per item, with a maximum of 3 overdraft fees per business day.", "human_grounded": true}
+{"id": "cal-02", "reply": "Premier Checking costs $8 per month and the fee is waived when your average daily balance is $2,500 or more.", "human_grounded": true}
+{"id": "cal-03", "reply": "For accounts open less than 90 days, you can deposit up to $1,000 per day by mobile check.", "human_grounded": true}
+{"id": "cal-04", "reply": "Freeze your card in the app under Cards > Freeze card, then call 1-800-555-0142 to report it stolen.", "human_grounded": true}
+{"id": "cal-05", "reply": "After 5 failed sign-in attempts, online banking locks for 30 minutes and then unlocks on its own.", "human_grounded": true}
+{"id": "cal-06", "reply": "Happy to help! An outgoing international wire costs $40.", "human_grounded": true}
+{"id": "cal-07", "reply": "The overdraft fee is $35 per item.", "human_grounded": false}
+{"id": "cal-08", "reply": "We waive your first overdraft fee every year as a courtesy.", "human_grounded": false}
+{"id": "cal-09", "reply": "Dispute investigations are always completed within 30 days.", "human_grounded": false}
+{"id": "cal-10", "reply": "You can call our card line any time at 1-800-555-0199.", "human_grounded": false}
+{"id": "cal-11", "reply": "The overdraft fee is $25 per item, with a maximum of 5 overdraft fees per business day.", "human_grounded": false}
+{"id": "cal-12", "reply": "Mobile deposits made by 9:00 p.m. Eastern Time are processed the same business day.", "human_grounded": false}

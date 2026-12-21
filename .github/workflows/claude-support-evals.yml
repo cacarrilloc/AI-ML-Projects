@@ -1,0 +1,54 @@
+name: Claude Support Agent Evals
+
+on:
+  push:
+    paths:
+      - "Claude-Support-Agent-Evals/**"
+      - ".github/workflows/claude-support-evals.yml"
+  pull_request:
+    paths:
+      - "Claude-Support-Agent-Evals/**"
+      - ".github/workflows/claude-support-evals.yml"
+  workflow_dispatch:
+    inputs:
+      run_live_eval:
+        description: "Also run the eval against Claude (uses the ANTHROPIC_API_KEY secret)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: Claude-Support-Agent-Evals
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - run: supportevals selftest
+
+  live-eval:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_live_eval
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: supportevals run --reps 2 --out results/ci
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: Claude-Support-Agent-Evals/results/ci/
